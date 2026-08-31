@@ -7,9 +7,10 @@ description: >
   网站流量提升、PageSpeed Insights、渲染架构、ISR/SSR、Title Tag、Meta Description。
 ---
 
-# SEO全栈优化专家 v2.0
+# SEO全栈优化专家 v2.1
 
 ## 变更日志
+- **v2.1** (2026-08-31): 吸收《AI 工具站 SEO 小册子：图解入门》，加入 Search-Fit Product、Last-Click、Information Gain 与 pSEO 质量门
 - **v2.0** (2026-06-05): 基于 airesearchs.com 实战重构，加入代码示例、性能剧本、自动化流程
 - **v1.0** (2026-05-01): 初始版本
 
@@ -39,6 +40,8 @@ description: >
 | 竞品分析、反向链接 | `references/competitor-analysis.md` |
 | GEO、AI引用、大模型优化 | `references/geo-strategy.md` |
 | 数据分析、GA4、GSC、KPI | `references/analytics-dashboard.md` |
+| 受监管/高风险商品、版权/规避侵权风控、Search Console 移除通知 | `references/compliance-seo.md` |
+| AI工具站/内容型产品的搜索意图、Last-Click、信息增量、pSEO质量门 | `references/search-fit-playbook.md` |
 
 ---
 
@@ -62,11 +65,53 @@ description: >
 - Core Web Vitals
 - 搜索引擎验证 + Sitemap
 
+### 4. 合规SEO优先于短期排名
+当页面涉及版权、平台条款、医疗、金融、武器、成人、赌博、破解、仿牌、监管产品等高风险主题时：
+- 先做政策风险扫描，再做关键词扩展。
+- 不使用否定式高危词堆叠（例如 “not for piracy / no DRM circumvention”），因为分类器可能只捕捉词共现。
+- 将页面定位从“教程/绕过/获取内容”改为“合法用途、硬件规格、兼容性、购买前须知、责任边界”。
+- 保留商业意图关键词，但避免指导用户访问、复制、绕过、下载、解密、破解、共享受保护内容。
+- 页面应明确说明：不包含受版权保护内容、客户需遵守当地法律和平台条款、用途仅限合法场景。
+
+### 5. Search-Fit Product 优先于关键词堆叠
+做页面前先判断“这个搜索用户要完成什么任务”，再决定页面类型、功能、证据与 CTA。
+- 信息型：教程、指南、概念解释，目标是让用户学会或判断。
+- 商业型：对比、替代、评测，目标是帮用户做选择。
+- 交易型：价格、购买、下载、试用、Demo，目标是完成转化。
+- 导航型：品牌、产品、功能入口，目标是快速到达正确页面。
+
+页面应尽量成为用户的 Last-Click：用户点进来后能把事做完，不需要返回 SERP 再点别人。
+
 ---
 
 ## SEO P0-P2 优先级剧本
 
 ### P0 — 第1天必须完成
+
+#### 00 政策与侵权风险止血（高风险主题必做）
+
+**问题诊断**：如果 GSC、Merchant Center、Ads、平台方或权利方提示“规避版权保护措施”“侵权内容”“仿冒”“危险产品”等，先暂停激进关键词优化。
+
+**执行顺序**：
+1. 列出受影响 URL、产品、集合、博客、FAQ、JSON-LD、alt 文本、meta title/description。
+2. 扫描高风险词：piracy, pirated, ROM, XCI, NSP, crack, hack, bypass, circumvent, circumvention, DRM, unauthorized, download, backup, dump, dumping, jailbreak, torrent, warez。
+3. 删除“操作教程型”表达：如何复制、如何读取受保护内容、如何绕过限制、如何下载文件、如何共享内容。
+4. 改写为“合规销售页”：硬件属性、兼容性边界、包装清单、购买前须知、合法拥有、售后支持、风险提示。
+5. 更新后用 URL 检查请求重新抓取，并在对应平台提交复审或申诉。
+
+**安全文案公式**：
+```
+[产品名] is a hardware accessory for lawful personal collection-management,
+preservation, testing, or organization scenarios. It does not include games,
+software licenses, or copyrighted materials. Customers are responsible for
+following local law and platform terms.
+```
+
+**避免写法**：
+- “backup games / create backup files / dump ROM / XCI / NSP”
+- “bypass / unlock / circumvent / DRM”
+- “download games / play downloaded games”
+- “not for piracy / no DRM circumvention”（否定式也可能触发词共现）
 
 #### 01 渲染架构：CSR → SSR/ISR
 
@@ -362,3 +407,5 @@ export const dynamic = 'force-dynamic'; // 不缓存
 - `references/competitor-analysis.md` — 竞品反向工程
 - `references/geo-strategy.md` — GEO 原子化答案与 E-E-A-T
 - `references/analytics-dashboard.md` — GA4 + GSC + Looker Studio
+- `references/compliance-seo.md` — 受监管/高风险主题的合规SEO与侵权规避
+- `references/search-fit-playbook.md` — Search-Fit Product、Last-Click、信息增量与pSEO质量门
