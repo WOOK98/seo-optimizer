@@ -1,15 +1,16 @@
 ---
 name: seo-optimizer
 description: >
-  2026年全栈SEO架构优化专家Skill v2.0，基于 airesearchs.com 实战经验重构。
+  2026年全栈SEO架构优化专家 Skill v2.2，用于证据驱动的网站诊断、代码优化与上线验证。
   触发条件：SEO优化、网站排名、搜索引擎、关键词研究、技术SEO、Core Web Vitals、
   结构化数据Schema、GEO、AI搜索引用、GA4、Google Search Console、性能优化、
   网站流量提升、PageSpeed Insights、渲染架构、ISR/SSR、Title Tag、Meta Description。
 ---
 
-# SEO全栈优化专家 v2.1
+# SEO全栈优化专家 v2.2
 
 ## 变更日志
+- **v2.2** (2026-11-05): 加入初始 HTML 抓取验收、Schema 真实性门、旧进程/缓存识别、构建失败归因与自动验证脚本
 - **v2.1** (2026-08-31): 吸收《AI 工具站 SEO 小册子：图解入门》，加入 Search-Fit Product、Last-Click、Information Gain 与 pSEO 质量门
 - **v2.0** (2026-06-05): 基于 airesearchs.com 实战重构，加入代码示例、性能剧本、自动化流程
 - **v1.0** (2026-05-01): 初始版本
@@ -42,6 +43,7 @@ description: >
 | 数据分析、GA4、GSC、KPI | `references/analytics-dashboard.md` |
 | 受监管/高风险商品、版权/规避侵权风控、Search Console 移除通知 | `references/compliance-seo.md` |
 | AI工具站/内容型产品的搜索意图、Last-Click、信息增量、pSEO质量门 | `references/search-fit-playbook.md` |
+| 实施后的抓取验收、Schema 真实性、缓存与构建排障 | `references/verification-release.md` |
 
 ---
 
@@ -55,8 +57,8 @@ description: >
 
 ### 2. 2026年SEO范式
 传统排名 → **AI引用率（Citation Rate）**
-- 93%的AI搜索产生"零点击"
-- 结构化数据 + 原子化答案 + E-E-A-T = 被AI引用的三大支柱
+- AI 搜索经常直接给出答案，不能只优化蓝色链接点击。
+- 结构化数据、可引用的原子答案、清晰来源与 E-E-A-T 信号共同提高机器理解度；不要承诺一定获得 AI 引用或富媒体结果。
 
 ### 3. 技术SEO优先于内容SEO
 新站第一周不要写内容，先把技术底层搭好：
@@ -81,6 +83,13 @@ description: >
 - 导航型：品牌、产品、功能入口，目标是快速到达正确页面。
 
 页面应尽量成为用户的 Last-Click：用户点进来后能把事做完，不需要返回 SERP 再点别人。
+
+### 6. 以可观察证据验收，而不是以代码存在验收
+- “代码里有 metadata”不等于搜索引擎收到正确 metadata；必须抓取实际 HTTP 响应。
+- “组件能在浏览器显示”不等于初始 HTML 可抓取；核心标题、正文、链接必须出现在未执行 JavaScript 的响应中。
+- Schema 只能描述页面可见且真实存在的内容、功能与报价。不存在站内搜索时不得输出 `SearchAction`。
+- 本地预览可能仍运行旧构建。源码与响应不一致时，先识别监听端口的进程、构建模式和缓存，再判断代码是否失败。
+- 构建失败要区分“本次修改编译失败”和“仓库其他路由/环境变量在后续阶段失败”，报告精确阶段与证据。
 
 ---
 
@@ -384,6 +393,10 @@ export const dynamic = 'force-dynamic'; // 不缓存
 - [ ] TBT < 200ms
 - [ ] 首页脚本数量 < 20
 - [ ] 首页 HTML 可见文本内容（非纯 CSR）
+- [ ] 通过 HTTP 抓取确认 title、description、canonical 与预期一致
+- [ ] JSON-LD 与页面可见内容一致，不声明不存在的搜索、评分、库存或报价
+- [ ] HTML 中无 `localhost`、预览域名或错误 canonical 泄漏
+- [ ] 样例页、工具页和核心转化页返回正确 HTTP 状态码
 - [ ] GA4 实时报告有数据
 - [ ] Google Search Console URL 检查通过
 - [ ] Rich Results Test 无错误
@@ -409,3 +422,6 @@ export const dynamic = 'force-dynamic'; // 不缓存
 - `references/analytics-dashboard.md` — GA4 + GSC + Looker Studio
 - `references/compliance-seo.md` — 受监管/高风险主题的合规SEO与侵权规避
 - `references/search-fit-playbook.md` — Search-Fit Product、Last-Click、信息增量与pSEO质量门
+- `references/verification-release.md` — 初始HTML、Schema、缓存、构建与上线验收
+
+可运行 `node scripts/verify-rendered-seo.mjs <URL> [expected-origin]` 对单页进行无头、无浏览器依赖的基础抓取验收。它只验证可观察的响应，不替代 Rich Results Test、PageSpeed 或 Search Console。
